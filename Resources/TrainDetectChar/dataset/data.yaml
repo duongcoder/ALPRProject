@@ -1,0 +1,5 @@
+train: D:/ALPRProject/Resources/TrainDetectChar/dataset/images/train
+val: D:/ALPRProject/Resources/TrainDetectChar/dataset/images/val
+
+nc: 1
+names: ['character']

@@ -1,0 +1,5 @@
+train: D:/ALPRProject/Resources/TrainDetectImg/dataset/images/train
+val: D:/ALPRProject/Resources/TrainDetectImg/dataset/images/val
+
+nc: 1
+names: ['license_plate']

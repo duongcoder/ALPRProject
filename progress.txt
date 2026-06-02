@@ -1,0 +1,51 @@
+XÂY DỰNG HỆ THỐNG NHẬN DIỆN (BIỂN SỐ -> ĐA DẠNG + AI)
+
+I. Phần cứng    + Camera
+                + Led bổ trợ chiếu sáng
+                + Edge Device
+                + Server
+                + Kết nối IoT
+
+II. Dữ liệu (Data)  
+    1. Dataset
+        + Lấy hình ảnh thực tế từ Camera (dữ liệu thô) => Hiện tại test thử bằng dữ liệu của OpenALPR
+    2. Tiền xử lý dữ liệu
+        + Detect biển số
+            - Dùng LabelImg để gắn nhãn cho dữ liệu train
+                D:\ALPRProject\labelImg>python labelImg.py
+            - Sử dụng YOLO để train vùng biển số trong ảnh
+                Cấu hình file data.yaml để chỉ đường dẫn tới folders train.
+                Chạy file fix_labels.py để fix lại label_id cho biển số.
+                Chạy lệnh train: yolo train data=dataset/data.yaml model=yolov8n.pt epochs=100 imgsz=640 trong TrainDetecImg, kết quả sẽ ở runs.
+            - Dùng ultralytics trong YOLOv8 để crop biển số từ results train.
+                Chạy file crop_plates.py trong CropImg.
+            @@ fix lại góc Detect để crop chính xác.
+        
+        + OCR (nhận diện ký tự)
+            - Sử dụng thư viện EasyOCR hoặc TesseractOCR.
+                EasyOCR:
+                    Cài đặt pip install easyocr
+                    Chạy easyOCRTest.py
+                TesseractOCR:
+                    Cài TesseractOCR từ UB Mannheim Tesseract OCR
+                    Cài pip install pytesseract opencv-python
+                    Chạy tesseractOCRTest.py
+            
+            - Train một mô hình OCR riêng.
+                SỬ dụng CSV để tạo file train cho toàn bộ dãy ký tự biển SỐ.
+                    Tạo script setCSV.py để thực hiện gắn nhãn => labels.csv
+                    Train model theo kiến trúc CRNN
+
+                Tạo label để train từng ký tự.
+                    Tiền xử lý ảnh biển số.
+                    Dùng YOLO để train Detect các ký tự trong biển số cho thật chuẩn xác. (tương tự như Detect biển số)
+                    Tạo GUI để quan sát trực quan.
+        
+        + Resize, lọc nhiễu, chuẩn hóa, ... => dataProcess.py để xử lý
+            - Thiết lập môi trường Anaconda
+                conda activate alpr_env
+            - Sử dụng OpenCV & pytorch để quy chuẩn hình ảnh bằng 1 bộ quy chuẩn xác định.
+                * standardized để chuẩn hóa 
+                * augmented để training
+
+III. Phần mềm ( mở rộng tích hợp AI)
